@@ -23,7 +23,7 @@ export const createSessionToken = user => jwt.sign(
 export const sessionCookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: 'strict',
+  sameSite: 'none',
   path: '/',
   maxAge: SESSION_MAX_AGE
 });
@@ -31,7 +31,7 @@ export const sessionCookieOptions = () => ({
 export const sessionCookieClearOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: 'strict',
+  sameSite: 'none',
   path: '/'
 });
 
